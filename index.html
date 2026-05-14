@@ -1,0 +1,1614 @@
+<!DOCTYPE html>
+<html lang="su">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Dongeng Sunda - Kelas 7</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --hijau: #2d6a4f;
+    --hijau-muda: #52b788;
+    --hijau-terang: #b7e4c7;
+    --kuning: #f4a261;
+    --kuning-muda: #fde8d0;
+    --coklat: #6d4c3d;
+    --coklat-muda: #d9c5b2;
+    --krem: #faf4ea;
+    --putih: #ffffff;
+    --teks: #2c1a0e;
+    --teks-muda: #5c4033;
+    --merah: #c0392b;
+    --biru: #1a6fa3;
+    --biru-muda: #d0eaf8;
+    --ungu: #7b2d8b;
+    --ungu-muda: #f0d6f5;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+
+  body {
+    font-family: 'Nunito', sans-serif;
+    background: var(--krem);
+    color: var(--teks);
+    min-height: 100vh;
+  }
+
+  /* BATIK PATTERN HEADER */
+  .header {
+    background: linear-gradient(135deg, #1a3a2a 0%, #2d6a4f 50%, #1a3a2a 100%);
+    padding: 0;
+    position: relative;
+    overflow: hidden;
+  }
+  .header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background-image: repeating-linear-gradient(45deg, transparent, transparent 10px, rgba(255,255,255,0.03) 10px, rgba(255,255,255,0.03) 20px),
+      repeating-linear-gradient(-45deg, transparent, transparent 10px, rgba(255,255,255,0.03) 10px, rgba(255,255,255,0.03) 20px);
+  }
+  .header-inner {
+    position: relative;
+    padding: 30px 40px 20px;
+    text-align: center;
+  }
+  .header-badge {
+    display: inline-block;
+    background: rgba(244,162,97,0.2);
+    border: 1px solid rgba(244,162,97,0.5);
+    color: var(--kuning);
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+    text-transform: uppercase;
+    padding: 4px 16px;
+    border-radius: 20px;
+    margin-bottom: 12px;
+  }
+  .header h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    color: white;
+    line-height: 1.1;
+    margin-bottom: 8px;
+    text-shadow: 0 2px 8px rgba(0,0,0,0.3);
+  }
+  .header h1 em {
+    color: var(--kuning);
+    font-style: italic;
+  }
+  .header-sub {
+    font-size: 15px;
+    color: rgba(255,255,255,0.75);
+    margin-bottom: 20px;
+  }
+  .tujuan-box {
+    background: rgba(255,255,255,0.08);
+    border: 1px solid rgba(255,255,255,0.15);
+    border-radius: 12px;
+    padding: 14px 20px;
+    max-width: 700px;
+    margin: 0 auto 20px;
+    text-align: left;
+  }
+  .tujuan-box .label {
+    font-size: 11px;
+    letter-spacing: 1.5px;
+    color: var(--kuning);
+    font-weight: 700;
+    text-transform: uppercase;
+    margin-bottom: 6px;
+  }
+  .tujuan-box p {
+    font-size: 13px;
+    color: rgba(255,255,255,0.85);
+    line-height: 1.6;
+  }
+
+  /* NAMA & KELAS FORM */
+  #screen-intro {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+  }
+  .intro-body {
+    flex: 1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 40px 20px;
+  }
+  .intro-card {
+    background: white;
+    border-radius: 20px;
+    padding: 40px;
+    max-width: 480px;
+    width: 100%;
+    box-shadow: 0 8px 40px rgba(45,106,79,0.15);
+    text-align: center;
+  }
+  .wayang-icon {
+    font-size: 60px;
+    margin-bottom: 16px;
+  }
+  .intro-card h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: var(--hijau);
+    margin-bottom: 8px;
+  }
+  .intro-card p.desc {
+    font-size: 14px;
+    color: var(--teks-muda);
+    margin-bottom: 28px;
+    line-height: 1.6;
+  }
+  .form-group {
+    margin-bottom: 18px;
+    text-align: left;
+  }
+  .form-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--hijau);
+    margin-bottom: 6px;
+    letter-spacing: 0.5px;
+  }
+  .form-group input, .form-group select {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid var(--hijau-terang);
+    border-radius: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    color: var(--teks);
+    background: var(--krem);
+    outline: none;
+    transition: border-color 0.2s;
+  }
+  .form-group input:focus, .form-group select:focus {
+    border-color: var(--hijau-muda);
+    background: white;
+  }
+  .btn-mulai {
+    width: 100%;
+    padding: 14px;
+    background: var(--hijau);
+    color: white;
+    border: none;
+    border-radius: 12px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 16px;
+    font-weight: 800;
+    cursor: pointer;
+    letter-spacing: 0.5px;
+    transition: background 0.2s, transform 0.1s;
+  }
+  .btn-mulai:hover { background: #1e4d38; transform: translateY(-1px); }
+  .btn-mulai:active { transform: translateY(0); }
+
+  /* MAIN APP */
+  #screen-app { display: none; flex-direction: column; min-height: 100vh; }
+  #screen-app.aktif { display: flex; }
+
+  .user-bar {
+    background: var(--hijau);
+    padding: 8px 30px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+  }
+  .user-bar .user-info {
+    font-size: 13px;
+    color: rgba(255,255,255,0.9);
+    font-weight: 600;
+  }
+  .user-bar .user-info span { color: var(--kuning); }
+  .progress-bar-wrap {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .progress-bar-wrap .label { font-size: 11px; color: rgba(255,255,255,0.7); }
+  .progress-bar {
+    width: 120px;
+    height: 6px;
+    background: rgba(255,255,255,0.2);
+    border-radius: 3px;
+    overflow: hidden;
+  }
+  .progress-fill {
+    height: 100%;
+    background: var(--kuning);
+    border-radius: 3px;
+    transition: width 0.4s ease;
+    width: 0%;
+  }
+  .score-badge {
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--kuning);
+  }
+
+  /* NAV TABS */
+  .nav-tabs {
+    background: white;
+    border-bottom: 2px solid var(--hijau-terang);
+    display: flex;
+    overflow-x: auto;
+    padding: 0 20px;
+    gap: 4px;
+    flex-shrink: 0;
+  }
+  .nav-tab {
+    padding: 12px 18px;
+    font-size: 13px;
+    font-weight: 700;
+    color: var(--teks-muda);
+    cursor: pointer;
+    border-bottom: 3px solid transparent;
+    white-space: nowrap;
+    transition: all 0.2s;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+  .nav-tab:hover { color: var(--hijau); }
+  .nav-tab.aktif {
+    color: var(--hijau);
+    border-bottom-color: var(--hijau);
+    background: var(--krem);
+  }
+  .nav-tab .num {
+    background: var(--hijau-terang);
+    color: var(--hijau);
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 11px;
+    font-weight: 800;
+  }
+  .nav-tab.aktif .num {
+    background: var(--hijau);
+    color: white;
+  }
+  .nav-tab.selesai .num {
+    background: var(--hijau-muda);
+    color: white;
+  }
+
+  /* CONTENT AREA */
+  .content {
+    flex: 1;
+    overflow-y: auto;
+    padding: 30px;
+    max-width: 860px;
+    margin: 0 auto;
+    width: 100%;
+  }
+
+  /* SECTION STYLES */
+  .section { display: none; }
+  .section.aktif { display: block; }
+
+  .section-header {
+    margin-bottom: 24px;
+  }
+  .section-tag {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    padding: 3px 12px;
+    border-radius: 20px;
+    margin-bottom: 8px;
+  }
+  .tag-biru { background: var(--biru-muda); color: var(--biru); }
+  .tag-hijau { background: var(--hijau-terang); color: var(--hijau); }
+  .tag-ungu { background: var(--ungu-muda); color: var(--ungu); }
+  .tag-kuning { background: var(--kuning-muda); color: var(--coklat); }
+
+  .section-title {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: var(--hijau);
+    margin-bottom: 6px;
+  }
+  .section-sub {
+    font-size: 14px;
+    color: var(--teks-muda);
+    line-height: 1.6;
+  }
+
+  /* MATERI CARDS */
+  .materi-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 16px;
+    margin-bottom: 24px;
+  }
+  .materi-card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    border: 2px solid var(--hijau-terang);
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+  .materi-card:hover { transform: translateY(-3px); box-shadow: 0 6px 20px rgba(45,106,79,0.12); }
+  .materi-card .icon {
+    font-size: 32px;
+    margin-bottom: 10px;
+  }
+  .materi-card h3 {
+    font-size: 15px;
+    font-weight: 800;
+    color: var(--hijau);
+    margin-bottom: 6px;
+  }
+  .materi-card p {
+    font-size: 13px;
+    color: var(--teks-muda);
+    line-height: 1.5;
+  }
+
+  /* ACCORDION */
+  .accordion { margin-bottom: 12px; }
+  .accordion-head {
+    background: white;
+    border: 2px solid var(--hijau-terang);
+    border-radius: 12px;
+    padding: 14px 18px;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 700;
+    font-size: 14px;
+    color: var(--hijau);
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .accordion-head:hover { background: var(--hijau-terang); }
+  .accordion-head.buka { border-radius: 12px 12px 0 0; background: var(--hijau); color: white; border-color: var(--hijau); }
+  .accordion-body {
+    display: none;
+    background: var(--krem);
+    border: 2px solid var(--hijau-terang);
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    padding: 18px;
+    font-size: 14px;
+    color: var(--teks);
+    line-height: 1.7;
+  }
+  .accordion-body.buka { display: block; }
+  .accordion-arrow { transition: transform 0.2s; font-size: 18px; }
+  .accordion-head.buka .accordion-arrow { transform: rotate(180deg); color: var(--kuning); }
+
+  /* DONGENG TEXT */
+  .dongeng-box {
+    background: white;
+    border-radius: 16px;
+    border: 2px solid var(--coklat-muda);
+    overflow: hidden;
+    margin-bottom: 24px;
+  }
+  .dongeng-judul {
+    background: var(--coklat);
+    color: white;
+    padding: 16px 24px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .dongeng-judul h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 20px;
+  }
+  .dongeng-isi {
+    padding: 24px;
+    font-size: 14px;
+    line-height: 1.9;
+    color: var(--teks);
+  }
+  .dongeng-isi p { margin-bottom: 14px; }
+  .dongeng-isi .highlight {
+    background: var(--kuning-muda);
+    border-left: 3px solid var(--kuning);
+    padding: 10px 14px;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+    margin: 14px 0;
+  }
+
+  /* UNSUR DIAGRAM */
+  .unsur-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 14px;
+    margin-bottom: 24px;
+  }
+  .unsur-card {
+    background: white;
+    border-radius: 12px;
+    padding: 18px;
+    border-top: 4px solid var(--hijau-muda);
+    box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+  }
+  .unsur-card .emoji { font-size: 28px; margin-bottom: 8px; }
+  .unsur-card h4 { font-size: 14px; font-weight: 800; color: var(--hijau); margin-bottom: 4px; }
+  .unsur-card p { font-size: 12px; color: var(--teks-muda); line-height: 1.5; }
+  .unsur-card .contoh {
+    margin-top: 8px;
+    font-size: 12px;
+    background: var(--hijau-terang);
+    color: var(--hijau);
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-weight: 700;
+  }
+
+  /* QUIZ */
+  .quiz-wrap { max-width: 600px; margin: 0 auto; }
+  .quiz-progress {
+    font-size: 13px;
+    color: var(--teks-muda);
+    margin-bottom: 8px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+  }
+  .quiz-progress .q-num {
+    font-weight: 800;
+    font-size: 18px;
+    color: var(--hijau);
+  }
+  .quiz-bar {
+    height: 6px;
+    background: var(--hijau-terang);
+    border-radius: 3px;
+    margin-bottom: 24px;
+    overflow: hidden;
+  }
+  .quiz-bar-fill {
+    height: 100%;
+    background: var(--hijau);
+    border-radius: 3px;
+    transition: width 0.3s;
+  }
+  .soal-box {
+    background: white;
+    border-radius: 16px;
+    padding: 28px;
+    border: 2px solid var(--hijau-terang);
+    margin-bottom: 20px;
+  }
+  .soal-text {
+    font-size: 16px;
+    font-weight: 700;
+    color: var(--teks);
+    line-height: 1.6;
+    margin-bottom: 20px;
+  }
+  .pilihan-list { display: flex; flex-direction: column; gap: 10px; }
+  .pilihan-btn {
+    padding: 13px 18px;
+    border: 2px solid var(--coklat-muda);
+    border-radius: 10px;
+    background: var(--krem);
+    font-family: 'Nunito', sans-serif;
+    font-size: 14px;
+    color: var(--teks);
+    cursor: pointer;
+    text-align: left;
+    transition: all 0.2s;
+    font-weight: 600;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+  .pilihan-btn:hover:not(:disabled) { background: var(--hijau-terang); border-color: var(--hijau-muda); }
+  .pilihan-btn .huruf {
+    width: 26px;
+    height: 26px;
+    border-radius: 50%;
+    background: var(--coklat-muda);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    font-weight: 800;
+    flex-shrink: 0;
+    transition: all 0.2s;
+  }
+  .pilihan-btn.benar { background: #e8f8f0; border-color: #2d6a4f; color: #1e4d38; }
+  .pilihan-btn.benar .huruf { background: var(--hijau); color: white; }
+  .pilihan-btn.salah { background: #fdf0f0; border-color: var(--merah); color: var(--merah); }
+  .pilihan-btn.salah .huruf { background: var(--merah); color: white; }
+  .pilihan-btn:disabled { cursor: default; }
+
+  .feedback-box {
+    padding: 14px 18px;
+    border-radius: 10px;
+    font-size: 14px;
+    font-weight: 600;
+    margin-top: 14px;
+    display: none;
+    line-height: 1.5;
+  }
+  .feedback-box.benar { background: #e8f8f0; color: #1e4d38; border: 1.5px solid var(--hijau-muda); }
+  .feedback-box.salah { background: #fdf0f0; color: var(--merah); border: 1.5px solid #f5c6c6; }
+  .feedback-box.show { display: block; }
+
+  .btn-next {
+    display: none;
+    margin-top: 16px;
+    padding: 12px 28px;
+    background: var(--hijau);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-next:hover { background: #1e4d38; }
+  .btn-next.show { display: inline-block; }
+
+  /* HASIL */
+  .hasil-wrap {
+    text-align: center;
+    padding: 40px 20px;
+  }
+  .hasil-skor {
+    font-family: 'Playfair Display', serif;
+    font-size: 80px;
+    color: var(--hijau);
+    line-height: 1;
+    margin: 10px 0;
+  }
+  .hasil-bintang { font-size: 36px; margin: 8px 0; }
+  .hasil-pesan {
+    font-size: 18px;
+    font-weight: 700;
+    color: var(--teks);
+    margin-bottom: 6px;
+  }
+  .hasil-sub { font-size: 14px; color: var(--teks-muda); margin-bottom: 28px; }
+  .btn-ulang {
+    padding: 12px 30px;
+    background: var(--kuning);
+    color: var(--coklat);
+    border: none;
+    border-radius: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    margin-right: 10px;
+    transition: background 0.2s;
+  }
+  .btn-ulang:hover { background: #e8893d; }
+  .btn-lanjut {
+    padding: 12px 30px;
+    background: var(--hijau);
+    color: white;
+    border: none;
+    border-radius: 10px;
+    font-family: 'Nunito', sans-serif;
+    font-size: 15px;
+    font-weight: 800;
+    cursor: pointer;
+    transition: background 0.2s;
+  }
+  .btn-lanjut:hover { background: #1e4d38; }
+
+  /* NILAI MORAL CARDS */
+  .nilai-card {
+    background: white;
+    border-radius: 14px;
+    padding: 20px;
+    border-left: 5px solid var(--ungu);
+    margin-bottom: 14px;
+    display: flex;
+    gap: 14px;
+    align-items: flex-start;
+  }
+  .nilai-icon { font-size: 30px; flex-shrink: 0; }
+  .nilai-card h4 { font-size: 15px; font-weight: 800; color: var(--ungu); margin-bottom: 4px; }
+  .nilai-card p { font-size: 13px; color: var(--teks-muda); line-height: 1.6; }
+  .nilai-badge {
+    display: inline-block;
+    font-size: 11px;
+    font-weight: 700;
+    background: var(--ungu-muda);
+    color: var(--ungu);
+    padding: 2px 10px;
+    border-radius: 20px;
+    margin-top: 6px;
+  }
+
+  /* INFO BOX */
+  .info-box {
+    background: var(--biru-muda);
+    border: 1.5px solid #a8d4ee;
+    border-radius: 12px;
+    padding: 16px 20px;
+    font-size: 13.5px;
+    color: var(--biru);
+    line-height: 1.7;
+    margin-bottom: 20px;
+    display: flex;
+    gap: 12px;
+    align-items: flex-start;
+  }
+  .info-box .ii { font-size: 22px; flex-shrink: 0; }
+
+  /* FOOTER */
+  footer {
+    background: var(--hijau);
+    color: rgba(255,255,255,0.7);
+    text-align: center;
+    padding: 14px;
+    font-size: 12px;
+    flex-shrink: 0;
+  }
+  footer strong { color: var(--kuning); }
+
+  /* AUDIO BUTTON STYLE */
+  .audio-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 14px;
+    background: var(--hijau-terang);
+    border: 1.5px solid var(--hijau-muda);
+    border-radius: 20px;
+    font-size: 12px;
+    font-weight: 700;
+    color: var(--hijau);
+    cursor: pointer;
+    margin-bottom: 12px;
+    transition: background 0.2s;
+  }
+  .audio-btn:hover { background: var(--hijau-muda); color: white; }
+
+  /* MATCHING GAME */
+  .match-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-bottom: 20px;
+  }
+  .match-col h4 {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--teks-muda);
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    margin-bottom: 10px;
+  }
+  .match-item {
+    padding: 10px 14px;
+    border-radius: 8px;
+    font-size: 13px;
+    font-weight: 700;
+    cursor: pointer;
+    border: 2px solid;
+    margin-bottom: 8px;
+    transition: all 0.2s;
+    user-select: none;
+  }
+  .match-term { background: var(--kuning-muda); border-color: var(--kuning); color: var(--coklat); }
+  .match-def { background: var(--biru-muda); border-color: #90c9e8; color: var(--biru); }
+  .match-item.selected { opacity: 0.7; transform: scale(0.97); }
+  .match-item.matched { opacity: 0.5; cursor: default; border-style: dashed; }
+  .match-item.correct { background: #e8f8f0; border-color: var(--hijau-muda); color: var(--hijau); }
+  .match-item.wrong-flash { animation: wrongFlash 0.4s; }
+  @keyframes wrongFlash { 0%,100% { background: inherit; } 50% { background: #fdf0f0; } }
+
+  .match-score {
+    text-align: center;
+    font-size: 15px;
+    font-weight: 700;
+    color: var(--hijau);
+    margin-bottom: 12px;
+  }
+
+  .divider {
+    border: none;
+    border-top: 2px dashed var(--hijau-terang);
+    margin: 24px 0;
+  }
+
+  @media (max-width: 600px) {
+    .header h1 { font-size: 28px; }
+    .content { padding: 16px; }
+    .match-grid { grid-template-columns: 1fr; }
+    .hasil-skor { font-size: 60px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- SCREEN INTRO: Nama & Kelas -->
+<div id="screen-intro">
+  <div class="header">
+    <div class="header-inner">
+      <div class="header-badge">Basa Sunda · Kelas 7</div>
+      <h1>Dunya <em>Dongeng</em> Sunda</h1>
+      <p class="header-sub">Multimedia Pembelajaran Interaktif</p>
+      <div class="tujuan-box">
+        <div class="label">🎯 Tujuan Pembelajaran</div>
+        <p>Murid mampu memahami, menganalisis, serta mengapresiasi unsur intrinsik dan nilai moral dalam teks dongeng, baik lisan maupun tulis.</p>
+      </div>
+    </div>
+  </div>
+  <div class="intro-body">
+    <div class="intro-card">
+      <div class="wayang-icon">🪆</div>
+      <h2>Wilujeng Sumping!</h2>
+      <p class="desc">Sateuacan diajar, tulis heula nami sareng kelas anjeun supados pangajaran tiasa dimimitian.</p>
+      <div class="form-group">
+        <label>Nami Lengkap Siswa</label>
+        <input type="text" id="input-nama" placeholder="Tulis nami anjeun di dieu..." />
+      </div>
+      <div class="form-group">
+        <label>Kelas</label>
+        <select id="input-kelas">
+          <option value="">-- Pilih Kelas --</option>
+          <option value="7A">Kelas 7A</option>
+          <option value="7B">Kelas 7B</option>
+          <option value="7C">Kelas 7C</option>
+          <option value="7D">Kelas 7D</option>
+          <option value="7E">Kelas 7E</option>
+          <option value="7F">Kelas 7F</option>
+        </select>
+      </div>
+      <button class="btn-mulai" onclick="mulaiApp()">Mimitian Diajar ▶</button>
+      <p style="font-size:12px; color:#aaa; margin-top:14px;">Smpn 2 Ganeas · 2026</p>
+    </div>
+  </div>
+</div>
+
+<!-- SCREEN APP -->
+<div id="screen-app">
+  <div class="header">
+    <div class="header-inner">
+      <div class="header-badge">Basa Sunda · Kelas 7</div>
+      <h1>Dunya <em>Dongeng</em> Sunda</h1>
+      <div class="tujuan-box">
+        <div class="label">🎯 Tujuan Pembelajaran</div>
+        <p>Murid mampu memahami, menganalisis, serta mengapresiasi unsur intrinsik dan nilai moral dalam teks dongeng, baik lisan maupun tulis.</p>
+      </div>
+    </div>
+  </div>
+
+  <div class="user-bar">
+    <div class="user-info">👤 <span id="display-nama">-</span> &nbsp;|&nbsp; <span id="display-kelas">-</span></div>
+    <div class="progress-bar-wrap">
+      <span class="label">Progress</span>
+      <div class="progress-bar"><div class="progress-fill" id="prog-fill"></div></div>
+      <span class="score-badge">⭐ <span id="total-skor">0</span></span>
+    </div>
+  </div>
+
+  <nav class="nav-tabs">
+    <div class="nav-tab aktif" onclick="showSection(0)" id="tab-0"><div class="num">1</div> Wangkid Dongeng</div>
+    <div class="nav-tab" onclick="showSection(1)" id="tab-1"><div class="num">2</div> Unsur Intrinsik</div>
+    <div class="nav-tab" onclick="showSection(2)" id="tab-2"><div class="num">3</div> Teks Dongeng</div>
+    <div class="nav-tab" onclick="showSection(3)" id="tab-3"><div class="num">4</div> Nilai Moral</div>
+    <div class="nav-tab" onclick="showSection(4)" id="tab-4"><div class="num">5</div> Latihan Cocog</div>
+    <div class="nav-tab" onclick="showSection(5)" id="tab-5"><div class="num">6</div> Kuis Pamungkas</div>
+  </nav>
+
+  <div class="content">
+
+    <!-- SECTION 1: WANGKID DONGENG -->
+    <div class="section aktif" id="sec-0">
+      <div class="section-header">
+        <span class="section-tag tag-biru">📖 Materi 1</span>
+        <h2 class="section-title">Wangkid Dongeng</h2>
+        <p class="section-sub">Naon eta dongeng? Kumaha jenis-jenisna? Hayu urang diajar babarengan!</p>
+      </div>
+
+      <div class="info-box">
+        <span class="ii">💡</span>
+        <div><strong>Naon eta Dongeng?</strong><br>
+        Dongeng nyaéta carita fiksi (rekaan) anu ilahar dicarioskeun sacara lisan atanapi tulisan, biasana ngamuat unsur mustahil, makhluk ajaib, atanapi kajadian anu teu lumangsung dina kahirupan nyata. Dongeng mindeng ngandung pesen moral anu hadé.</div>
+      </div>
+
+      <div class="materi-grid">
+        <div class="materi-card">
+          <div class="icon">🐉</div>
+          <h3>Mite</h3>
+          <p>Carita ngeunaan asal-usul alam, dewa-dewi, atanapi mahluk gaib anu dipercaya bener lumangsung.</p>
+        </div>
+        <div class="materi-card">
+          <div class="icon">🦊</div>
+          <h3>Fabel</h3>
+          <p>Carita ngeunaan sato anu tiasa nyarita sarta mibanda watek sareng sipat manusa.</p>
+        </div>
+        <div class="materi-card">
+          <div class="icon">👑</div>
+          <h3>Legenda</h3>
+          <p>Carita ngeunaan asal-usul tempat, gunung, walungan, atanapi kajadian nu aya patalina sareng sajarah.</p>
+        </div>
+        <div class="materi-card">
+          <div class="icon">👸</div>
+          <h3>Sasakala</h3>
+          <p>Dongeng ngeunaan asal-usul hiji tempat atanapi barang di tatar Sunda, misalna Situ Bagendit.</p>
+        </div>
+        <div class="materi-card">
+          <div class="icon">🌟</div>
+          <h3>Sage</h3>
+          <p>Carita ngeunaan tokoh pahlawan atanapi lalampahan anu agréng sarta pinuh ku petualangan.</p>
+        </div>
+        <div class="materi-card">
+          <div class="icon">🎭</div>
+          <h3>Parabel</h3>
+          <p>Carita ringkes anu ngandung pesen atanapi ajaran moral anu jero, sok dikaitkeun sareng agama.</p>
+        </div>
+      </div>
+
+      <hr class="divider">
+      <h3 style="font-size:16px; font-weight:800; color:var(--hijau); margin-bottom:14px;">📚 Ciri-Ciri Dongeng</h3>
+      <div class="accordion">
+        <div class="accordion-head" onclick="toggleAccordion(this)">
+          <span>1. Caritana fiksi (rekaan)</span>
+          <span class="accordion-arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          Dongeng mangrupa carita anu teu bener-bener lumangsung. Kajadian di jerona ngan aya dina imajinasi panyarita. Contona: oray bisa nyarita, manusa tiasa ngapung, jsb.
+        </div>
+      </div>
+      <div class="accordion">
+        <div class="accordion-head" onclick="toggleAccordion(this)">
+          <span>2. Tokohna bisa manusa, sato, atanapi mahluk gaib</span>
+          <span class="accordion-arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          Tokoh dina dongeng teu ngan ukur manusa, tapi bisa ogé sato, raksasa, peri, jin, atanapi objék biasa anu tiasa hirup sareng nyarita. Ieu anu ngajadikeun dongeng narik.
+        </div>
+      </div>
+      <div class="accordion">
+        <div class="accordion-head" onclick="toggleAccordion(this)">
+          <span>3. Waktu sareng tempat henteu jelas</span>
+          <span class="accordion-arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          Biasana dimimitian ku "Baheula kacida…" atanapi "Di hiji tempat nu tebih…" anu nandakeun waktu sareng tempat anu teu spésifik.
+        </div>
+      </div>
+      <div class="accordion">
+        <div class="accordion-head" onclick="toggleAccordion(this)">
+          <span>4. Ngandung pesen moral</span>
+          <span class="accordion-arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          Unggal dongeng biasana mibanda ajaran moral anu hadé. Pesen ieu tiasa ngeunaan kajujuran, kasabaran, kasih sayang, tolong-tulung, atanapi akibat tina sipat goréng.
+        </div>
+      </div>
+      <div class="accordion">
+        <div class="accordion-head" onclick="toggleAccordion(this)">
+          <span>5. Gaya basa basajan sareng ngirut</span>
+          <span class="accordion-arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          Bahasa dina dongeng basajan supados gampang kahartosna ku sadayana, utamana barudak. Mindeng make pengulangan kecap, paribasa, atanapi ungkapan anu khas.
+        </div>
+      </div>
+
+      <div style="text-align:right; margin-top:24px;">
+        <button class="btn-mulai" style="width:auto; padding:12px 28px;" onclick="showSection(1)">Teras Ka Unsur Intrinsik →</button>
+      </div>
+    </div>
+
+    <!-- SECTION 2: UNSUR INTRINSIK -->
+    <div class="section" id="sec-1">
+      <div class="section-header">
+        <span class="section-tag tag-hijau">🔍 Materi 2</span>
+        <h2 class="section-title">Unsur Intrinsik Dongeng</h2>
+        <p class="section-sub">Unsur intrinsik nyaéta bagian-bagian anu aya di jero teks dongeng éta sorangan.</p>
+      </div>
+
+      <div class="info-box">
+        <span class="ii">📌</span>
+        <div>Aya <strong>7 unsur intrinsik</strong> utama dina dongeng. Unggal unsur mibanda peran penting dina ngawangun carita anu lengkep sareng narik.</div>
+      </div>
+
+      <div class="unsur-grid">
+        <div class="unsur-card" style="border-top-color:#e74c3c;">
+          <div class="emoji">🎭</div>
+          <h4>Téma</h4>
+          <p>Pokok gagasan atanapi ide utama anu jadi dasar carita.</p>
+          <div class="contoh" style="background:#fdf0f0; color:#c0392b;">Conto: Kasadaran, Kesetiaan</div>
+        </div>
+        <div class="unsur-card" style="border-top-color:#3498db;">
+          <div class="emoji">👥</div>
+          <h4>Tokoh & Penokohan</h4>
+          <p>Palaku dina carita sareng watek/sipat unggal tokoh.</p>
+          <div class="contoh" style="background:#d0eaf8; color:#1a6fa3;">Conto: Tokoh protagonis & antagonis</div>
+        </div>
+        <div class="unsur-card" style="border-top-color:#27ae60;">
+          <div class="emoji">🗺️</div>
+          <h4>Latar</h4>
+          <p>Keterangan ngeunaan tempat, waktu, sareng suasana carita.</p>
+          <div class="contoh" style="background:#e8f8f0; color:#1e4d38;">Conto: Leuweung, Baheula, Sedih</div>
+        </div>
+        <div class="unsur-card" style="border-top-color:#9b59b6;">
+          <div class="emoji">📈</div>
+          <h4>Alur</h4>
+          <p>Runtuyan kajadian dina carita tina mimiti nepi ka tungtung.</p>
+          <div class="contoh" style="background:#f0d6f5; color:#7b2d8b;">Conto: Alur maju, mundur, campuran</div>
+        </div>
+        <div class="unsur-card" style="border-top-color:#f39c12;">
+          <div class="emoji">💭</div>
+          <h4>Sudut Pandang</h4>
+          <p>Cara panyarita nyaritakeun carita (jalma kahiji / katilu).</p>
+          <div class="contoh" style="background:#fde8d0; color:#a04000;">Conto: "Kami..." / "Manéhna..."</div>
+        </div>
+        <div class="unsur-card" style="border-top-color:#1abc9c;">
+          <div class="emoji">✍️</div>
+          <h4>Gaya Basa</h4>
+          <p>Cara anu digunakeun panyarita dina milih kecap sareng nyusun kalimah.</p>
+          <div class="contoh" style="background:#e1f5ee; color:#0f6e56;">Conto: Majas, paribasa, kiasan</div>
+        </div>
+        <div class="unsur-card" style="border-top-color:#e67e22;">
+          <div class="emoji">💌</div>
+          <h4>Amanat</h4>
+          <p>Pesen atanapi ajaran moral anu hayang ditepikeun ku panyarita.</p>
+          <div class="contoh" style="background:#fde8d0; color:#a04000;">Conto: Kudu jujur, Kudu baik hati</div>
+        </div>
+      </div>
+
+      <hr class="divider">
+      <h3 style="font-size:16px; font-weight:800; color:var(--hijau); margin-bottom:14px;">🎯 Cara Nganalisis Unsur Intrinsik</h3>
+      <div class="accordion">
+        <div class="accordion-head" onclick="toggleAccordion(this)">
+          <span>Léngkah 1: Maca Teks Sacara Teliti</span>
+          <span class="accordion-arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          Baca heula sakabéh teks dongeng kalayan saksama. Catetan bagian-bagian anu penting, misalna: saha tokohna, naon anu lumangsung, di mana, iraha. Tong rusuh, maca heula nepi ka réngsé.
+        </div>
+      </div>
+      <div class="accordion">
+        <div class="accordion-head" onclick="toggleAccordion(this)">
+          <span>Léngkah 2: Identipikasi Unggal Unsur</span>
+          <span class="accordion-arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          Sanggeus maca, identipikasi hiji-hiji unsur: téma naon? saha waé tokohna? dimana kajadianana? kumaha urutan kajadianana? jsb. Tulis dina catetan anjeun.
+        </div>
+      </div>
+      <div class="accordion">
+        <div class="accordion-head" onclick="toggleAccordion(this)">
+          <span>Léngkah 3: Hubungkeun sareng Teks</span>
+          <span class="accordion-arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          Unggal jawaban kana unsur intrinsik kudu aya buktina dina teks. Contona, mun disebutkeun "Tokohna penyabar", kudu aya kalimat dina teks anu nunjukkeun kasabaran éta tokoh.
+        </div>
+      </div>
+
+      <div style="text-align:right; margin-top:24px;">
+        <button class="btn-mulai" style="width:auto; padding:12px 28px;" onclick="showSection(2)">Teras Ka Teks Dongeng →</button>
+      </div>
+    </div>
+
+    <!-- SECTION 3: TEKS DONGENG -->
+    <div class="section" id="sec-2">
+      <div class="section-header">
+        <span class="section-tag tag-kuning">📜 Materi 3</span>
+        <h2 class="section-title">Teks Dongeng Sunda</h2>
+        <p class="section-sub">Hayu urang maca sareng nalungtik dongeng Sunda ieu!</p>
+      </div>
+
+      <div class="dongeng-box">
+        <div class="dongeng-judul">
+          <span style="font-size:24px;">🌳</span>
+          <div>
+            <h3>Lutung Kasarung</h3>
+            <p style="font-size:12px; opacity:0.8;">Dongeng Sasakala ti Tatar Sunda</p>
+          </div>
+        </div>
+        <div class="dongeng-isi">
+          <p>Baheula kacida, di Karajaan Pasir Batang aya hiji raja anu adil sareng bijaksana. Anjeunna mibanda dua putra, anu cikal ngaranna Purbararang sareng anu bungsu ngaranna Purbasari. Purbasari dikenal ku kageulisanana sareng kabaikanna.</p>
+
+          <div class="highlight">
+            "Sanajan anjeunna cantik, Purbasari henteu sombong. Anjeunna resep ngabantuan masarakat anu butuh pitulung."
+          </div>
+
+          <p>Purbararang, anu hasad dengki ka adina, ngaguna-guna Purbasari ku elmu hideung. Kulit Purbasari jadi bopeng sareng ngajijikkeun. Purbararang teras ngayakinkeun bapana supados ngusir Purbasari ka leuweung.</p>
+
+          <p>Di leuweung, Purbasari hirup sorangan. Hiji poé, anjeunna papanggih sareng seekor lutung hideung anu saleresna mangrupa pangeran anu kakeunaan kutukan. Pangeran éta ngaranna Guru Minda.</p>
+
+          <div class="highlight">
+            "Tong bingung, nona. Kuring bakal ngabantuan anjeun nepi ka kutukan kuring leupas." ceuk si Lutung.
+          </div>
+
+          <p>Lutung Kasarung ngabantuan Purbasari mendakan dahareun, cai, sareng panyalindungan di leuweung. Beuki lila, Purbasari beuki nyaah ka si Lutung. Purbasari henteu ngahina si Lutung sanajan wujudna éta.</p>
+
+          <p>Kahadéan sareng kasabaran Purbasari ahirna meunang ganjaran. Kutukan dina kulitna leupas, sareng rupana deui geulis kawas baheula. Si Lutung ogé balik deui ka wujud asalna: pangeran anu kasép.</p>
+
+          <p>Purbararang anu ngahaja ngagorengkeun adina ahirna éléh dina pertandingan sabda serta dihukum ku bapana. Purbasari sareng Guru Minda hirup bagja salami-laminana, maréntah karajaan kalayan adil sareng bijaksana.</p>
+        </div>
+      </div>
+
+      <h3 style="font-size:16px; font-weight:800; color:var(--hijau); margin-bottom:14px;">🔍 Analisis Unsur Intrinsik Lutung Kasarung</h3>
+      <div class="accordion">
+        <div class="accordion-head" onclick="toggleAccordion(this)">
+          <span>🎭 Téma</span>
+          <span class="accordion-arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          <strong>Kahadéan sareng kasabaran bakal meunang ganjaran.</strong><br><br>
+          Téma ieu katingal tina carita Purbasari anu sabar sareng hadé hate, ahirna meunang kabagjaan sanggeus ngaliwatan kasusah.
+        </div>
+      </div>
+      <div class="accordion">
+        <div class="accordion-head" onclick="toggleAccordion(this)">
+          <span>👥 Tokoh & Penokohan</span>
+          <span class="accordion-arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          <strong>Purbasari (Protagonis)</strong> — hadé hate, sabar, teu sombong, teu hasad<br><br>
+          <strong>Purbararang (Antagonis)</strong> — hasad dengki, jahat, licik, teu sayang ka adina<br><br>
+          <strong>Guru Minda / Lutung Kasarung</strong> — satia, reueus, wani nulungan anu butuh<br><br>
+          <strong>Raja Pasir Batang</strong> — adil, bijaksana, tapi tiasa ditipu ku Purbararang
+        </div>
+      </div>
+      <div class="accordion">
+        <div class="accordion-head" onclick="toggleAccordion(this)">
+          <span>🗺️ Latar</span>
+          <span class="accordion-arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          <strong>Latar Tempat:</strong> Karajaan Pasir Batang, Leuweung (hutan)<br><br>
+          <strong>Latar Waktu:</strong> Jaman baheula (teu spésifik), beurang sareng peuting<br><br>
+          <strong>Latar Suasana:</strong> Sedih (waktu Purbasari diusir), senang (waktu reunian sareng Guru Minda)
+        </div>
+      </div>
+      <div class="accordion">
+        <div class="accordion-head" onclick="toggleAccordion(this)">
+          <span>📈 Alur Carita</span>
+          <span class="accordion-arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          <strong>Alur Maju (Kronologis):</strong><br><br>
+          1️⃣ <em>Perkenalan</em> — Ngenalkeun tokoh sareng kaayaan karajaan<br>
+          2️⃣ <em>Komplikasi</em> — Purbararang ngaguna-guna sareng ngusir Purbasari<br>
+          3️⃣ <em>Klimaks</em> — Purbasari papanggih sareng Lutung Kasarung di leuweung<br>
+          4️⃣ <em>Resolusi</em> — Kutukan leupas, kabeneran meunang
+        </div>
+      </div>
+      <div class="accordion">
+        <div class="accordion-head" onclick="toggleAccordion(this)">
+          <span>💌 Amanat</span>
+          <span class="accordion-arrow">▼</span>
+        </div>
+        <div class="accordion-body">
+          ✅ Ulah hasad dengki ka batur anu langkung beruntung<br>
+          ✅ Kasabaran sareng kahadéan hate bakal meunang ganjaran ti Gusti<br>
+          ✅ Jangan menghakimi orang dari penampilan luar<br>
+          ✅ Kejahatan pasti akan menemui balasannya
+        </div>
+      </div>
+
+      <div style="text-align:right; margin-top:24px;">
+        <button class="btn-mulai" style="width:auto; padding:12px 28px;" onclick="showSection(3)">Teras Ka Nilai Moral →</button>
+      </div>
+    </div>
+
+    <!-- SECTION 4: NILAI MORAL -->
+    <div class="section" id="sec-3">
+      <div class="section-header">
+        <span class="section-tag tag-ungu">💎 Materi 4</span>
+        <h2 class="section-title">Nilai Moral dina Dongeng</h2>
+        <p class="section-sub">Nilai moral nyaéta ajaran kahadéan anu tiasa diajak kana kahirupan sapopoé.</p>
+      </div>
+
+      <div class="info-box">
+        <span class="ii">🌟</span>
+        <div>Dongeng Sunda lain ngan saukur hiburan. Di jerona ngandung <strong>pesan luhur</strong> anu bisa jadi tuntunan hirup urang. Hayu urang paham sareng amalkeun!</div>
+      </div>
+
+      <div class="nilai-card">
+        <div class="nilai-icon">🤲</div>
+        <div>
+          <h4>Kasabaran (Sabar)</h4>
+          <p>Purbasari ngalamun kasusah tapi tetep sabar sareng teu pernah nyerah. Dina hirup urang ogé, kasabaran dina nyanghareupan cobaan mangrupa nilai anu penting pisan.</p>
+          <span class="nilai-badge">Dina dongeng: Purbasari</span>
+        </div>
+      </div>
+
+      <div class="nilai-card">
+        <div class="nilai-icon">💚</div>
+        <div>
+          <h4>Hadé Hate (Kebaikan Hati)</h4>
+          <p>Guru Minda nulungan Purbasari bari teu mikir untung-rugina. Kahadéan anu ikhlas bakal mendakan balasanana. Tong nulungan batur ngan upama aya imbalan.</p>
+          <span class="nilai-badge">Dina dongeng: Lutung Kasarung</span>
+        </div>
+      </div>
+
+      <div class="nilai-card">
+        <div class="nilai-icon">⚖️</div>
+        <div>
+          <h4>Kaadilan (Keadilan)</h4>
+          <p>Kabeneran Purbasari sareng kagorengan Purbararang ahirna meunang balasan anu satimpal. Ieu ngajarkeun yén kaadilan pasti bakal datang, sanajan lila.</p>
+          <span class="nilai-badge">Tema sentral dongeng</span>
+        </div>
+      </div>
+
+      <div class="nilai-card">
+        <div class="nilai-icon">🚫</div>
+        <div>
+          <h4>Ulah Hasad Dengki</h4>
+          <p>Sifat hasad dengki Purbararang ngaruksak diri sorangan. Hasad teu méré kahadéan ka anu hasad, malah ngabalukarkeun karugian pikeun sorangan.</p>
+          <span class="nilai-badge">Conto négatif: Purbararang</span>
+        </div>
+      </div>
+
+      <div class="nilai-card">
+        <div class="nilai-icon">👁️</div>
+        <div>
+          <h4>Tong Ngajét Tina Penampilan</h4>
+          <p>Purbasari teu ngahina Lutung sanajan wujudna sato. Anjeunna ningali ka jero hate. Ajaran ieu penting: jangan nilai orang hanya dari penampilan luar.</p>
+          <span class="nilai-badge">Hubungan Purbasari-Lutung</span>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <h3 style="font-size:16px; font-weight:800; color:var(--ungu); margin-bottom:14px;">📊 Jenis-Jenis Nilai Moral dina Dongeng</h3>
+      <div class="materi-grid">
+        <div class="materi-card" style="border-color: var(--ungu-muda);">
+          <div class="icon">🙏</div>
+          <h3 style="color:var(--ungu);">Nilai Agama</h3>
+          <p>Ngeunaan hubungan manusa sareng Pangéran; syukur, tobat, tawakkal, doa.</p>
+        </div>
+        <div class="materi-card" style="border-color: var(--biru-muda);">
+          <div class="icon">🤝</div>
+          <h3 style="color:var(--biru);">Nilai Sosial</h3>
+          <p>Ngeunaan hubungan antar manusa; tolong-tulung, hormat, gotong royong.</p>
+        </div>
+        <div class="materi-card" style="border-color: var(--kuning-muda);">
+          <div class="icon">🧠</div>
+          <h3 style="color:var(--coklat);">Nilai Budaya</h3>
+          <p>Ngeunaan tata cara, adat istiadat, sareng kabiasaan masarakat Sunda.</p>
+        </div>
+        <div class="materi-card" style="border-color: #ffc0cb;">
+          <div class="icon">❤️</div>
+          <h3 style="color:#c0392b;">Nilai Moral Individu</h3>
+          <p>Ngeunaan sikap pribadi; jujur, adil, sabar, tanggung jawab, teu sombong.</p>
+        </div>
+      </div>
+
+      <div style="text-align:right; margin-top:24px;">
+        <button class="btn-mulai" style="width:auto; padding:12px 28px;" onclick="showSection(4)">Teras Ka Latihan Cocog →</button>
+      </div>
+    </div>
+
+    <!-- SECTION 5: LATIHAN COCOG (MATCHING) -->
+    <div class="section" id="sec-4">
+      <div class="section-header">
+        <span class="section-tag tag-kuning">🎮 Latihan 5</span>
+        <h2 class="section-title">Latihan Cocog</h2>
+        <p class="section-sub">Cocogkeun istilah di kénca sareng definisina di katuhu!</p>
+      </div>
+
+      <div class="match-score">Juntos: <span id="match-correct">0</span> / <span id="match-total">6</span></div>
+
+      <div class="match-grid">
+        <div>
+          <h4>🏷️ Istilah</h4>
+          <div id="terms-col"></div>
+        </div>
+        <div>
+          <h4>📖 Définisi</h4>
+          <div id="defs-col"></div>
+        </div>
+      </div>
+
+      <div id="match-result" style="display:none; text-align:center; padding:20px; background:#e8f8f0; border-radius:12px; margin-top:10px;">
+        <p style="font-size:18px; font-weight:800; color:var(--hijau);">🎉 Hebat! Anjeun juntos sadayana!</p>
+        <p style="font-size:13px; color:var(--teks-muda); margin-top:6px;">Teras ka kuis pamungkas pikeun nguji pangaweruh anjeun!</p>
+        <button class="btn-mulai" style="width:auto; margin-top:14px; padding:10px 24px;" onclick="showSection(5)">Angkat Ka Kuis →</button>
+      </div>
+
+      <button onclick="resetMatch()" style="margin-top:14px; padding:8px 18px; background:transparent; border:2px solid var(--coklat-muda); border-radius:8px; cursor:pointer; font-family:'Nunito',sans-serif; font-size:13px; font-weight:700; color:var(--teks-muda);">🔄 Ulang Deui</button>
+    </div>
+
+    <!-- SECTION 6: KUIS -->
+    <div class="section" id="sec-5">
+      <div class="section-header">
+        <span class="section-tag tag-hijau">📝 Kuis Pamungkas</span>
+        <h2 class="section-title">Kuis Ngeunaan Dongeng</h2>
+        <p class="section-sub">Jawab 10 soal ieu kalayan bener. Tiap jawaban bener = 10 poin!</p>
+      </div>
+
+      <div id="quiz-area" class="quiz-wrap">
+        <div class="quiz-progress">
+          <span>Soal <span class="q-num" id="q-num">1</span> ti 10</span>
+          <span id="q-skor-live" style="font-weight:700; color:var(--hijau);">Skor: 0</span>
+        </div>
+        <div class="quiz-bar"><div class="quiz-bar-fill" id="q-bar" style="width:10%"></div></div>
+        <div class="soal-box">
+          <div class="soal-text" id="soal-text"></div>
+          <div class="pilihan-list" id="pilihan-list"></div>
+          <div class="feedback-box" id="feedback"></div>
+          <button class="btn-next" id="btn-next" onclick="nextSoal()">Soal Salajengna →</button>
+        </div>
+      </div>
+
+      <div id="hasil-area" class="hasil-wrap" style="display:none;">
+        <p style="font-size:13px; color:var(--teks-muda); text-transform:uppercase; letter-spacing:1px;">Skor Ahir Anjeun</p>
+        <div class="hasil-skor" id="hasil-skor">0</div>
+        <div class="hasil-bintang" id="hasil-bintang">⭐</div>
+        <p class="hasil-pesan" id="hasil-pesan"></p>
+        <p class="hasil-sub" id="hasil-sub"></p>
+        <div style="margin-bottom:20px; background:white; border-radius:12px; padding:16px; border:2px solid var(--hijau-terang);">
+          <p style="font-size:13px; font-weight:700; color:var(--hijau);">📊 Rekap Jawaban</p>
+          <div id="rekap" style="margin-top:10px;"></div>
+        </div>
+        <button class="btn-ulang" onclick="resetKuis()">🔄 Coba Deui</button>
+        <button class="btn-lanjut" onclick="showSection(0)">🏠 Balik Ka Mimiti</button>
+      </div>
+    </div>
+
+  </div><!-- end content -->
+
+  <footer>
+    <strong>© 2026 Siti Sundari</strong> — Kepala SMPN 2 Ganeas &nbsp;|&nbsp; Multimedia Pembelajaran Basa Sunda Kelas 7
+  </footer>
+</div><!-- end screen-app -->
+
+<script>
+// ===== DATA =====
+const soalData = [
+  {
+    soal: "Naon anu dimaksud dongeng?",
+    pilihan: ["Carita nyata anu lumangsung dina jaman baheula","Carita fiksi anu ngandung unsur mustahil sareng pesen moral","Laporan kajadian sapopoé dina masarakat","Carita biografi tokoh terkenal"],
+    jawaban: 1,
+    penjelasan: "Dongeng nyaéta carita fiksi (rekaan) anu biasana ngandung unsur mustahil atanapi ajaib sareng pesen moral."
+  },
+  {
+    soal: "Unsur intrinsik anu nétélakeun pokok gagasan utama carita disebut…",
+    pilihan: ["Alur","Latar","Téma","Amanat"],
+    jawaban: 2,
+    penjelasan: "Téma nyaéta pokok gagasan atanapi ide utama anu jadi dasar dina ngawangun carita dongeng."
+  },
+  {
+    soal: "Dina dongeng Lutung Kasarung, saha anu ngaranna Guru Minda?",
+    pilihan: ["Raja Pasir Batang","Purbararang","Purbasari","Si Lutung Kasarung"],
+    jawaban: 3,
+    penjelasan: "Guru Minda nyaéta ngaran asli si Lutung Kasarung, pangeran anu kakeunaan kutukan."
+  },
+  {
+    soal: "Dongeng ngeunaan sato anu tiasa nyarita sareng mibanda watek manusa disebut…",
+    pilihan: ["Mite","Legenda","Fabel","Sage"],
+    jawaban: 2,
+    penjelasan: "Fabel nyaéta dongeng anu tokohna sato-sato anu tiasa nyarita sareng mibanda watek sareng sipat manusa."
+  },
+  {
+    soal: "Watek tokoh Purbasari dina dongeng Lutung Kasarung nyaéta…",
+    pilihan: ["Hasad dengki sareng licik","Hadé hate, sabar, sareng teu sombong","Berani tapi kasual","Pinter tapi sombong"],
+    jawaban: 1,
+    penjelasan: "Purbasari mangrupa tokoh protagonis anu mibanda watek hadé hate, sabar, sareng teu sombong."
+  },
+  {
+    soal: "Latar tempat dina dongeng Lutung Kasarung nyaéta…",
+    pilihan: ["Palabuhan sareng pasar","Karajaan Pasir Batang sareng Leuweung","Hiji desa di pesisir laut","Gunung sareng danau"],
+    jawaban: 1,
+    penjelasan: "Carita lumangsung di Karajaan Pasir Batang sareng di Leuweung (hutan) nalika Purbasari diusir."
+  },
+  {
+    soal: "Naon anu dimaksud amanat dina dongeng?",
+    pilihan: ["Runtuyan kajadian dina carita","Waktu sareng tempat kajadian","Pesen atanapi ajaran moral tina carita","Tokoh utama carita"],
+    jawaban: 2,
+    penjelasan: "Amanat nyaéta pesen atanapi ajaran moral anu hayang ditepikeun ku panyarita ngaliwatan caritana."
+  },
+  {
+    soal: "Dongeng anu nyaritakeun asal-usul hiji tempat di Tatar Sunda disebut…",
+    pilihan: ["Fabel","Mite","Sasakala","Parabel"],
+    jawaban: 2,
+    penjelasan: "Sasakala nyaéta dongeng Sunda ngeunaan asal-usul tempat atanapi barang, contona Situ Bagendit, Gunung Tangkuban Parahu."
+  },
+  {
+    soal: "Nilai moral anu tiasa dicandak tina sifat Purbararang nyaéta…",
+    pilihan: ["Kasabaran mangrupa kautamaan","Hasad dengki ngan ngabalukarkeun karugian keur dirina sorangan","Kaadilan kudu ditegakkeun","Kahadéan mangrupa warisan terbaik"],
+    jawaban: 1,
+    penjelasan: "Tina sifat Purbararang, urang diajar yén hasad dengki ka batur ngan bakal ngarugikeun diri sorangan."
+  },
+  {
+    soal: "Unsur intrinsik anu nétélakeun cara panyarita nyaritakeun carita (jalma kahiji/katilu) disebut…",
+    pilihan: ["Téma","Alur","Gaya basa","Sudut pandang"],
+    jawaban: 3,
+    penjelasan: "Sudut pandang nyaéta posisi panyarita dina nyaritakeun carita — tiasa jalma kahiji (Kuring/Kami) atanapi jalma katilu (Manéhna/Aranjeunna)."
+  }
+];
+
+const matchData = [
+  { term: "Téma", def: "Pokok gagasan utama carita" },
+  { term: "Fabel", def: "Dongeng tokoh sato anu tiasa nyarita" },
+  { term: "Amanat", def: "Pesen moral tina carita" },
+  { term: "Sasakala", def: "Dongeng asal-usul tempat di Sunda" },
+  { term: "Latar", def: "Keterangan tempat, waktu, suasana" },
+  { term: "Alur", def: "Runtuyan kajadian dina carita" }
+];
+
+// ===== APP STATE =====
+let userName = '', userKelas = '';
+let currentSection = 0;
+let quizIndex = 0, quizSkor = 0, answered = false;
+let quizAnswers = [];
+let matchSelected = null, matchCorrect = 0;
+let totalSkor = 0;
+
+// ===== INIT =====
+function mulaiApp() {
+  userName = document.getElementById('input-nama').value.trim();
+  userKelas = document.getElementById('input-kelas').value;
+  if (!userName || !userKelas) {
+    alert('Punten, tulis nami sareng pilih kelas heula!');
+    return;
+  }
+  document.getElementById('display-nama').textContent = userName;
+  document.getElementById('display-kelas').textContent = 'Kelas ' + userKelas;
+  document.getElementById('screen-intro').style.display = 'none';
+  document.getElementById('screen-app').style.display = 'flex';
+  document.getElementById('screen-app').classList.add('aktif');
+  initMatch();
+  initKuis();
+  updateProgress();
+}
+
+// ===== NAVIGATION =====
+function showSection(i) {
+  document.querySelectorAll('.section').forEach(s => s.classList.remove('aktif'));
+  document.querySelectorAll('.nav-tab').forEach(t => t.classList.remove('aktif'));
+  document.getElementById('sec-' + i).classList.add('aktif');
+  document.getElementById('tab-' + i).classList.add('aktif');
+  currentSection = i;
+  updateProgress();
+}
+
+function updateProgress() {
+  const pct = ((currentSection + 1) / 6) * 100;
+  document.getElementById('prog-fill').style.width = pct + '%';
+}
+
+// ===== ACCORDION =====
+function toggleAccordion(head) {
+  const body = head.nextElementSibling;
+  const isOpen = head.classList.contains('buka');
+  document.querySelectorAll('.accordion-head.buka').forEach(h => {
+    h.classList.remove('buka');
+    h.nextElementSibling.classList.remove('buka');
+  });
+  if (!isOpen) {
+    head.classList.add('buka');
+    body.classList.add('buka');
+  }
+}
+
+// ===== MATCHING GAME =====
+function initMatch() {
+  matchCorrect = 0;
+  matchSelected = null;
+  document.getElementById('match-correct').textContent = 0;
+  document.getElementById('match-result').style.display = 'none';
+
+  const terms = [...matchData].sort(() => Math.random() - 0.5);
+  const defs = [...matchData].sort(() => Math.random() - 0.5);
+
+  const termsCol = document.getElementById('terms-col');
+  const defsCol = document.getElementById('defs-col');
+  termsCol.innerHTML = '';
+  defsCol.innerHTML = '';
+
+  terms.forEach(d => {
+    const el = document.createElement('div');
+    el.className = 'match-item match-term';
+    el.textContent = d.term;
+    el.dataset.key = d.term;
+    el.dataset.type = 'term';
+    el.onclick = () => matchClick(el);
+    termsCol.appendChild(el);
+  });
+
+  defs.forEach(d => {
+    const el = document.createElement('div');
+    el.className = 'match-item match-def';
+    el.textContent = d.def;
+    el.dataset.key = d.term;
+    el.dataset.type = 'def';
+    el.onclick = () => matchClick(el);
+    defsCol.appendChild(el);
+  });
+
+  document.getElementById('match-total').textContent = matchData.length;
+}
+
+function matchClick(el) {
+  if (el.classList.contains('matched')) return;
+
+  if (!matchSelected) {
+    matchSelected = el;
+    el.classList.add('selected');
+    return;
+  }
+
+  if (matchSelected === el) {
+    el.classList.remove('selected');
+    matchSelected = null;
+    return;
+  }
+
+  if (matchSelected.dataset.type === el.dataset.type) {
+    matchSelected.classList.remove('selected');
+    matchSelected = el;
+    el.classList.add('selected');
+    return;
+  }
+
+  const isMatch = matchSelected.dataset.key === el.dataset.key;
+  matchSelected.classList.remove('selected');
+
+  if (isMatch) {
+    matchSelected.classList.add('matched', 'correct');
+    el.classList.add('matched', 'correct');
+    matchCorrect++;
+    document.getElementById('match-correct').textContent = matchCorrect;
+    if (matchCorrect === matchData.length) {
+      setTimeout(() => {
+        document.getElementById('match-result').style.display = 'block';
+        addSkor(30);
+      }, 400);
+    }
+  } else {
+    matchSelected.classList.add('wrong-flash');
+    el.classList.add('wrong-flash');
+    setTimeout(() => {
+      matchSelected && matchSelected.classList.remove('wrong-flash');
+      el.classList.remove('wrong-flash');
+    }, 400);
+  }
+  matchSelected = null;
+}
+
+function resetMatch() { initMatch(); }
+
+// ===== KUIS =====
+function initKuis() {
+  quizIndex = 0;
+  quizSkor = 0;
+  quizAnswers = [];
+  answered = false;
+  document.getElementById('quiz-area').style.display = 'block';
+  document.getElementById('hasil-area').style.display = 'none';
+  tampilSoal();
+}
+
+function tampilSoal() {
+  const q = soalData[quizIndex];
+  document.getElementById('q-num').textContent = quizIndex + 1;
+  document.getElementById('q-bar').style.width = ((quizIndex + 1) / 10 * 100) + '%';
+  document.getElementById('q-skor-live').textContent = 'Skor: ' + quizSkor;
+  document.getElementById('soal-text').textContent = q.soal;
+
+  const list = document.getElementById('pilihan-list');
+  list.innerHTML = '';
+  const huruf = ['A','B','C','D'];
+  q.pilihan.forEach((p, i) => {
+    const btn = document.createElement('button');
+    btn.className = 'pilihan-btn';
+    btn.innerHTML = `<span class="huruf">${huruf[i]}</span>${p}`;
+    btn.onclick = () => jawab(i, btn);
+    list.appendChild(btn);
+  });
+
+  document.getElementById('feedback').className = 'feedback-box';
+  document.getElementById('feedback').textContent = '';
+  document.getElementById('btn-next').className = 'btn-next';
+  answered = false;
+}
+
+function jawab(idx, btn) {
+  if (answered) return;
+  answered = true;
+  const q = soalData[quizIndex];
+  const btns = document.querySelectorAll('.pilihan-btn');
+  btns.forEach(b => b.disabled = true);
+
+  const fb = document.getElementById('feedback');
+  if (idx === q.jawaban) {
+    btn.classList.add('benar');
+    quizSkor += 10;
+    quizAnswers.push({soal: q.soal, benar: true});
+    fb.className = 'feedback-box benar show';
+    fb.innerHTML = '✅ <strong>Leres!</strong> ' + q.penjelasan;
+  } else {
+    btn.classList.add('salah');
+    btns[q.jawaban].classList.add('benar');
+    quizAnswers.push({soal: q.soal, benar: false});
+    fb.className = 'feedback-box salah show';
+    fb.innerHTML = '❌ <strong>Henteu Leres.</strong> ' + q.penjelasan;
+  }
+
+  document.getElementById('q-skor-live').textContent = 'Skor: ' + quizSkor;
+
+  const btnNext = document.getElementById('btn-next');
+  btnNext.className = 'btn-next show';
+  if (quizIndex === 9) btnNext.textContent = 'Tingal Hasil ✓';
+  else btnNext.textContent = 'Soal Salajengna →';
+}
+
+function nextSoal() {
+  if (quizIndex < 9) {
+    quizIndex++;
+    tampilSoal();
+  } else {
+    tampilHasil();
+  }
+}
+
+function tampilHasil() {
+  document.getElementById('quiz-area').style.display = 'none';
+  document.getElementById('hasil-area').style.display = 'block';
+  document.getElementById('hasil-skor').textContent = quizSkor;
+
+  let bintang = '⭐';
+  let pesan = '', sub = '';
+  if (quizSkor >= 90) {
+    bintang = '⭐⭐⭐';
+    pesan = 'Luar biasa! Anjeun Juara Dongeng!';
+    sub = 'Pangaweruh anjeun ngeunaan dongeng Sunda teu perlu diragukan deui!';
+  } else if (quizSkor >= 70) {
+    bintang = '⭐⭐';
+    pesan = 'Hadé Pisan! Terus Diajar!';
+    sub = 'Anjeun geus paham seueur ngeunaan dongeng. Tingkatkeun deui!';
+  } else if (quizSkor >= 50) {
+    bintang = '⭐';
+    pesan = 'Lumayan! Masih Kudu Dilatih!';
+    sub = 'Urang baca deui materinya sareng coba deui, nya!';
+  } else {
+    bintang = '💪';
+    pesan = 'Tong Nyerah! Coba Deui!';
+    sub = 'Maca deui sadaya materi heula teras coba jawab soalna deui.';
+  }
+
+  document.getElementById('hasil-bintang').textContent = bintang;
+  document.getElementById('hasil-pesan').textContent = pesan;
+  document.getElementById('hasil-sub').textContent = sub;
+
+  const rekap = document.getElementById('rekap');
+  rekap.innerHTML = '';
+  quizAnswers.forEach((a, i) => {
+    const div = document.createElement('div');
+    div.style.cssText = 'display:flex; align-items:flex-start; gap:8px; margin-bottom:6px; font-size:13px;';
+    div.innerHTML = `<span>${a.benar ? '✅' : '❌'}</span><span style="color:var(--teks-muda);">Soal ${i+1}: ${a.soal.substring(0,50)}...</span>`;
+    rekap.appendChild(div);
+  });
+
+  addSkor(quizSkor);
+}
+
+function resetKuis() { initKuis(); }
+
+function addSkor(pts) {
+  totalSkor += pts;
+  document.getElementById('total-skor').textContent = totalSkor;
+}
+</script>
+</body>
+</html>
